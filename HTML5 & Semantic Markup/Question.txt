@@ -1,0 +1,125 @@
+Conceptual Questions
+Explain the difference between <div> and <section>. When should each be used? What is the purpose of ARIA roles and when are they needed beyond native semantics?
+Difference between a Class and an ID
+List all the senmantics and non- Semantics elements
+
+
+The <div> is the ultimate "generic" container. It has no semantic meaning at all. You use it strictly for layout and styling. If you just need a wrapper to center some content, apply a background color, or create a CSS grid/flexbox container, use a div.
+
+The <section>, however, is semantic. It represents a thematic grouping of content.
+
+Rule of thumb: If the chunk of content would logically appear in an outline or a table of contents, it’s probably a <section>.
+
+The Heading Rule: A <section> should almost always have a heading (<h2>-<h6>). If there’s no natural title for that block of content, it’s likely just a div.
+
+The Purpose of ARIA Roles
+ARIA (Accessible Rich Internet Applications) acts as a translation layer for assistive technologies like screen readers.
+
+While HTML tags tell the browser how to display something, ARIA roles tell assistive tools what something is and how it behaves. For example, if you build a toggle switch using a div, a screen reader just sees a "box." If you add role="switch", it tells the user, "This is a toggle you can flip on or off."
+
+When to use them (and when not to)
+The first rule of ARIA is: If you can use a native HTML element, do it. Native elements have built-in accessibility that is much more reliable.
+
+Use ARIA only when: Native elements don't exist: HTML doesn't have a native "tab list" or "tree menu" element. You have to build these from scratch and use ARIA to explain the structure.
+
+Changing States: When something on the page changes dynamically—like an error message appearing or a menu expanding—ARIA attributes like aria-expanded="true" or aria-live="polite" tell the user what’s happening in real-time.
+
+Retrofitting: If you’re working on a legacy project where you can’t change the underlying HTML structure but need to make it accessible.
+
+An id is a unique identifier. You can only use a specific ID name once per page.
+
+The Purpose: To identify a single, specific element (like a "Submit" button or a "Main Navigation" bar).
+
+Best For:
+
+Linking labels to inputs (as we discussed).
+
+Creating "anchor links" (e.g., <a href="#contact"> jumps to <section id="contact">).
+
+Grabbing one specific element in JavaScript.
+
+CSS Syntax: Uses a hash symbol: #header { ... }
+
+2. The Class (.)
+A class is a reusable category. You can apply the same class to as many elements as you want.
+
+The Purpose: To apply a consistent style to a group of elements.
+
+Best For:
+
+Styling buttons, cards, or text consistently across the page.
+
+Creating layout patterns (like a .grid-container).
+
+Applying "utility" styles (like .text-red or .hidden).
+
+CSS Syntax: Uses a period: .btn-primary { ... }
+
+
+Non-Semantic Tags
+These are "neutral" tags. They tell the browser nothing about the content inside; they are used almost exclusively for CSS styling and layout.
+
+<div>: A generic block-level container.
+
+<span>: A generic inline container (used for styling bits of text).
+
+Semantic Tags
+These tags have meaning. They tell the browser, search engines, and screen readers exactly what the content is.
+
+1. Page Structure (Landmarks)
+These define the "skeleton" of your page.
+
+<header>: Introductory content or navigation links.
+
+<nav>: Specifically for navigation menus.
+
+<main>: The unique, primary content of the document.
+
+<article>: A self-contained composition (like a blog post).
+
+<section>: A thematic grouping of content.
+
+<aside>: Content tangentially related to the main stuff (sidebars, pull quotes).
+
+<footer>: The bottom of a page or section.
+
+2. Text Content & Hierarchy
+These tell the "story" of your data.
+
+<h1> to <h6>: Section headings (Hierarchy is key here).
+
+<p>: A paragraph of text.
+
+<ul> / <ol> / <li>: Unordered/Ordered lists and their items.
+
+<blockquote>: A section quoted from another source.
+
+<cite>: A reference to a creative work.
+
+<time>: A specific period in time or a date.
+
+<address>: Contact information for a person or organization.
+
+3. Inline Meaning
+Used to highlight specific words within a sentence.
+
+<strong>: Importance/Urgency (usually bold).
+
+<em>: Stress emphasis (usually italic).
+
+<mark>: Highlighted text (like a yellow highlighter).
+
+<code>: Computer code snippets.
+
+<abbr>: An abbreviation or acronym.
+
+4. Media & Forms
+<figure>: Self-contained content like images or diagrams.
+
+<figcaption>: The caption for a <figure>.
+
+<label>: A caption for a form element (crucial for accessibility).
+
+<button>: A clickable button.
+
+<details> / <summary>: Creating a native "accordion" or dropdown.
